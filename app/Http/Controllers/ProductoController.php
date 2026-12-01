@@ -6,7 +6,7 @@ use App\Models\Producto;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
-class ProductosController extends Controller
+class ProductoController extends Controller
 {
     public function index()
     {
@@ -40,7 +40,7 @@ class ProductosController extends Controller
         return view('productos.form', compact('producto'));
     }
 
-    // La existencia (stock) no se edita aquí: cambiará con entradas y salidas
+  
     public function update(Request $request, Producto $producto)
     {
         $datos = $request->validate([
