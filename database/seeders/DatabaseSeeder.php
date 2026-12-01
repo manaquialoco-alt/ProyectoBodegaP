@@ -16,7 +16,7 @@ class DatabaseSeeder extends Seeder
             'password' => 'admin123',
         ]);
 
-        // codigo, nombre, categoria, unidad, stock, stock minimo
+      
         $productos = [
             ['CEM-001', 'Cemento gris 42.5 kg', 'Cemento y agregados', 'bolsa', 380, 100],
             ['CEM-002', 'Arena de río', 'Cemento y agregados', 'm³', 32, 10],
