@@ -1,0 +1,30 @@
+{
+  "info": {"name": "Bodega Hospital - API", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+  "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{token}}", "type": "string"}]},
+  "variable": [{"key": "base_url", "value": "http://127.0.0.1:8000/api"}, {"key": "token", "value": ""}],
+  "item": [
+    { "name": "Autenticación", "item": [
+      {"name": "0. Login (guarda el token)", "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.collectionVariables.set('token', pm.response.json().token);"]}}], "request": {"auth": {"type": "noauth"}, "method": "POST", "header": [{"key": "Accept", "value": "application/json"}, {"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\n  \"email\": \"admin@bodega.com\",\n  \"password\": \"admin123\"\n}"}, "url": "{{base_url}}/login"}}
+    ]},
+    { "name": "Productos", "item": [
+      {"name": "1. Listar productos", "request": {"method": "GET", "header": [{"key": "Accept", "value": "application/json"}], "url": "{{base_url}}/productos"}},
+      {"name": "2. Buscar producto", "request": {"method": "GET", "header": [{"key": "Accept", "value": "application/json"}], "url": "{{base_url}}/productos?buscar=cemento"}},
+      {"name": "3. Productos con stock bajo", "request": {"method": "GET", "header": [{"key": "Accept", "value": "application/json"}], "url": "{{base_url}}/productos/stock-bajo"}},
+      {"name": "4. Ver un producto", "request": {"method": "GET", "header": [{"key": "Accept", "value": "application/json"}], "url": "{{base_url}}/productos/1"}},
+      {"name": "5. Producto que no existe (404)", "request": {"method": "GET", "header": [{"key": "Accept", "value": "application/json"}], "url": "{{base_url}}/productos/999"}},
+      {"name": "6. Crear producto", "request": {"method": "POST", "header": [{"key": "Accept", "value": "application/json"}, {"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\n  \"codigo\": \"ACA-002\",\n  \"nombre\": \"Cerámica de piso\",\n  \"categoria\": \"Acabados\",\n  \"unidad_medida\": \"caja\",\n  \"stock\": 100,\n  \"stock_minimo\": 20\n}"}, "url": "{{base_url}}/productos"}},
+      {"name": "7. Crear producto con error (422)", "request": {"method": "POST", "header": [{"key": "Accept", "value": "application/json"}, {"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\n  \"codigo\": \"CEM-001\"\n}"}, "url": "{{base_url}}/productos"}},
+      {"name": "8. Actualizar producto", "request": {"method": "PUT", "header": [{"key": "Accept", "value": "application/json"}, {"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\n  \"stock_minimo\": 25\n}"}, "url": "{{base_url}}/productos/11"}},
+      {"name": "9. Eliminar producto", "request": {"method": "DELETE", "header": [{"key": "Accept", "value": "application/json"}], "url": "{{base_url}}/productos/11"}}
+    ]},
+    { "name": "Movimientos", "item": [
+      {"name": "10. Registrar entrada", "request": {"method": "POST", "header": [{"key": "Accept", "value": "application/json"}, {"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\n  \"producto_id\": 1,\n  \"tipo\": \"entrada\",\n  \"cantidad\": 50,\n  \"fecha\": \"2026-12-03\",\n  \"detalle\": \"Cementos del Norte\",\n  \"user_id\": 1\n}"}, "url": "{{base_url}}/movimientos"}},
+      {"name": "11. Registrar salida", "request": {"method": "POST", "header": [{"key": "Accept", "value": "application/json"}, {"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\n  \"producto_id\": 1,\n  \"tipo\": \"salida\",\n  \"cantidad\": 30,\n  \"fecha\": \"2026-12-03\",\n  \"detalle\": \"Área de quirófanos\",\n  \"user_id\": 1\n}"}, "url": "{{base_url}}/movimientos"}},
+      {"name": "12. Salida mayor a la existencia (422)", "request": {"method": "POST", "header": [{"key": "Accept", "value": "application/json"}, {"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\n  \"producto_id\": 1,\n  \"tipo\": \"salida\",\n  \"cantidad\": 99999,\n  \"fecha\": \"2026-12-03\",\n  \"detalle\": \"Bloque de emergencia\",\n  \"user_id\": 1\n}"}, "url": "{{base_url}}/movimientos"}},
+      {"name": "13. Listar movimientos", "request": {"method": "GET", "header": [{"key": "Accept", "value": "application/json"}], "url": "{{base_url}}/movimientos"}},
+      {"name": "14. Listar solo salidas", "request": {"method": "GET", "header": [{"key": "Accept", "value": "application/json"}], "url": "{{base_url}}/movimientos?tipo=salida"}},
+      {"name": "15. Ver un movimiento", "request": {"method": "GET", "header": [{"key": "Accept", "value": "application/json"}], "url": "{{base_url}}/movimientos/1"}},
+      {"name": "16. Eliminar producto con movimientos (409)", "request": {"method": "DELETE", "header": [{"key": "Accept", "value": "application/json"}], "url": "{{base_url}}/productos/1"}}
+    ]}
+  ]
+}
